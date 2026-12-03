@@ -6,6 +6,8 @@ def afficher_menu():
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
     print("3. Rechercher une tâche")
+    print("4. Modifier une tâche")
+    print("5. Supprimer une tâche")
     print("0. Quitter")
 
 
@@ -51,6 +53,59 @@ def rechercher_tache():
         print("Aucune tâche trouvée.")
 
 
+def modifier_tache():
+    if len(taches) == 0:
+        print("Aucune tâche dans la liste.")
+        return
+
+    afficher_taches()
+
+    try:
+        num = int(input("Numéro de la tâche à modifier : "))
+    except ValueError:
+        print("Erreur : numéro invalide.")
+        return
+
+    if num < 1 or num > len(taches):
+        print("Erreur : numéro de tâche inexistant.")
+        return
+
+    nouveau_titre = input("Nouveau titre : ").strip()
+
+    if nouveau_titre == "":
+        print("Erreur : le titre ne peut pas être vide.")
+        return
+
+    taches[num - 1] = nouveau_titre
+    print("Tâche modifiée avec succès.")
+
+
+def supprimer_tache():
+    if len(taches) == 0:
+        print("Aucune tâche dans la liste.")
+        return
+
+    afficher_taches()
+
+    try:
+        num = int(input("Numéro de la tâche à supprimer : "))
+    except ValueError:
+        print("Erreur : numéro invalide.")
+        return
+
+    if num < 1 or num > len(taches):
+        print("Erreur : numéro de tâche inexistant.")
+        return
+
+    confirmation = input("Confirmer la suppression ? (o/n) : ").strip().lower()
+
+    if confirmation == "o":
+        taches.pop(num - 1)
+        print("Tâche supprimée avec succès.")
+    else:
+        print("Suppression annulée.")
+
+
 while True:
     afficher_menu()
 
@@ -65,11 +120,15 @@ while True:
     elif choix == "3":
         rechercher_tache()
 
+    elif choix == "4":
+        modifier_tache()
+
+    elif choix == "5":
+        supprimer_tache()
+
     elif choix == "0":
         print("Programme terminé.")
         break
 
     else:
         print("Erreur : option invalide.")
-# Fonction de recherche ajoutée
-# Version finale du projet
