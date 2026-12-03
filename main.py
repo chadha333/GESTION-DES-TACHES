@@ -131,4 +131,4 @@ while True:
         break
 
     else:
-        print("Erreur : option invalide.")
+        print("Erreur : option invalide")
